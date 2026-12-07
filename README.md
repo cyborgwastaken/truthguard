@@ -23,7 +23,7 @@ TruthGuard is open source under the [MIT License](LICENSE). Contributions are we
 | [DOCS/truthguard_intital_roadmap.md](DOCS/truthguard_intital_roadmap.md) | MVP plan: architecture, data contracts, demo scenarios |
 | [DOCS/truthguard_expansion_roadmap.md](DOCS/truthguard_expansion_roadmap.md) | Evidence graph, trust reports, benchmark lab, later features |
 
-Project board: GitHub -> cyborgwastaken -> Projects -> Virtusa TruthGuard. Open tickets: [issues](https://github.com/cyborgwastaken/truthguard/issues).
+Project board: GitHub -> cyborgwastaken -> Projects -> TruthGuard. Open tickets: [issues](https://github.com/cyborgwastaken/truthguard/issues).
 
 | Folder | Purpose |
 |---|---|
