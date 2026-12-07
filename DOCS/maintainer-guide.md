@@ -119,7 +119,7 @@ The board is the project's shared memory. Each week, or at each wave change:
 - If two people claim the same ticket, the first claim wins; suggest another Ready ticket to the second.
 - A claim lapses after **7 days** with no commit, draft PR or comment. Ask on the issue first; if there is no answer within two days, remove the assignee (`gh issue edit 14 --remove-assignee <login>`) and comment that the ticket is free again.
 - Label small, well-described tickets `good first issue` so newcomers can find them.
-- If the ticket text changes, edit the `T` table in `OPS/github/create_backlog.py` and run `python3 OPS/github/create_backlog.py --reassign` (rewrites issue bodies and role labels; leaves assignees alone).
+- If the ticket text changes, edit the `T` table in `OPS/github/create_backlog.py` and run `python3 OPS/github/create_backlog.py --reassign` (rewrites the bodies and role labels of open tickets; closed tickets and assignees are left alone).
 
 ## 7. Milestones and releases
 

@@ -4,7 +4,7 @@
 Usage:
   python OPS/github/create_backlog.py --dry-run    # print the plan only
   python OPS/github/create_backlog.py              # create labels, milestones, issues, board items
-  python OPS/github/create_backlog.py --reassign   # re-sync issue bodies and role labels from the T table
+  python OPS/github/create_backlog.py --reassign   # re-sync bodies and role labels of OPEN issues from the T table
 
 Tickets have no fixed owners: anyone may take a Ready ticket, so this script never assigns anyone.
 The maintainer assigns whoever claims a ticket on its issue (see DOCS/maintainer-guide.md).
@@ -110,8 +110,9 @@ def body(t, nums):
 
 
 def reassign_mode():
-    """Rewrite body and role label of existing issues from the T table. Assignees are left alone."""
-    issues = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "200", "--json", "number,title,labels"))
+    """Rewrite body and role label of open issues from the T table. Closed (finished) tickets are a
+    historical record and are never touched; neither are assignees."""
+    issues = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "200", "--json", "number,title,labels,state"))
     nums = {i["title"].split(":")[0]: i["number"] for i in issues}
     by_num = {i["number"]: i for i in issues}
     for label, *_ in ROLES.values():
@@ -120,6 +121,8 @@ def reassign_mode():
         tid, _, role, *_ = t
         n = nums[tid]
         cur = by_num[n]
+        if cur["state"] == "CLOSED":
+            continue
         cmd = ["issue", "edit", str(n), "-R", REPO, "--body", body(t, nums)]
         for l in cur["labels"]:
             if l["name"] in OLD_LABELS or (l["name"].startswith("role:") and role and l["name"] != ROLES[role][0]):
@@ -135,7 +138,7 @@ def reassign_mode():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--reassign", action="store_true", help="re-sync body and role label of existing issues")
+    ap.add_argument("--reassign", action="store_true", help="re-sync body and role label of open issues")
     a = ap.parse_args()
     if a.reassign:
         return reassign_mode()

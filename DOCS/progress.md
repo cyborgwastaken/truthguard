@@ -9,14 +9,14 @@ python3 OPS/github/update_progress.py
 The notes section at the bottom is written by hand: decisions, reasons and open questions.
 
 <!-- BEGIN GENERATED (OPS/github/update_progress.py) -->
-## Status (generated 2026-10-22)
+## Status (generated 2026-12-07)
 
-**12 of 32 tickets done.** Done 12 · In review 0 · In progress 0 · Ready 2 · Backlog 18
+**13 of 32 tickets done.** Done 13 · In review 0 · In progress 0 · Ready 2 · Backlog 17
 
 ### Ready to start
 
-- #13 T12: Critic agent (@yashdiwan12)
-- #17 T16: Benchmark dataset v1 and metric functions (@dhruvt293)
+- #14 T13: Orchestrator (free)
+- #17 T16: Benchmark dataset v1 and metric functions (free)
 
 ### In flight
 
@@ -28,7 +28,7 @@ The notes section at the bottom is written by hand: decisions, reasons and open 
 
 ### All tickets
 
-| Ticket | Issue | Title | Owner | Status | Waiting on |
+| Ticket | Issue | Title | Assignee | Status | Waiting on |
 |---|---|---|---|---|---|
 | **Wave 0: Scaffold** | | | | | |
 | T00 | #1 | Repo scaffold, shared schemas, /health | @cyborgwastaken | Done | - |
@@ -46,29 +46,29 @@ The notes section at the bottom is written by hand: decisions, reasons and open 
 | T10 | #11 | Baseline RAG | @dhruvt293 | Done | - |
 | T11 | #12 | Chat UI and document list/upload | @iamsarik | Done | - |
 | **Wave 3: Verification** | | | | | |
-| T12 | #13 | Critic agent | @yashdiwan12 | Ready | - |
-| T13 | #14 | Orchestrator | @AshwaniArya2005 | Backlog | T12 |
-| T14 | #15 | POST /questions and GET /answers/{id} | @cyborgwastaken | Backlog | T13 |
-| T15 | #16 | Evidence graph assembler and endpoint | @yashdiwan12 | Backlog | T12, T14 |
-| T16 | #17 | Benchmark dataset v1 and metric functions | @dhruvt293 | Ready | - |
-| T17 | #18 | Answer view with citations and conflict comparison | @iamsarik | Backlog | T14 |
+| T12 | #13 | Critic agent | @yashdiwan12 | Done | - |
+| T13 | #14 | Orchestrator | free | Ready | - |
+| T14 | #15 | POST /questions and GET /answers/{id} | free | Backlog | T13 |
+| T15 | #16 | Evidence graph assembler and endpoint | free | Backlog | T14 |
+| T16 | #17 | Benchmark dataset v1 and metric functions | free | Ready | - |
+| T17 | #18 | Answer view with citations and conflict comparison | free | Backlog | T14 |
 | **Wave 4: Showcase** | | | | | |
-| T18 | #19 | Trust report builder and endpoint | @yashdiwan12 | Backlog | T15 |
-| T19 | #20 | Benchmark runner (3 configs) | @dhruvt293 | Backlog | T13, T16 |
-| T20 | #21 | Evidence graph UI | @iamsarik | Backlog | T15, T17 |
-| T21 | #22 | Trust report panel | @iamsarik | Backlog | T18 |
-| T22 | #23 | Benchmark dashboard | @iamsarik | Backlog | T19 |
-| T23 | #24 | Prompt-injection hardening | @AshwaniArya2005 | Backlog | T13 |
-| T24 | #25 | Persist evaluation runs | @cyborgwastaken | Backlog | T19 |
+| T18 | #19 | Trust report builder and endpoint | free | Backlog | T15 |
+| T19 | #20 | Benchmark runner (3 configs) | free | Backlog | T13, T16 |
+| T20 | #21 | Evidence graph UI | free | Backlog | T15, T17 |
+| T21 | #22 | Trust report panel | free | Backlog | T18 |
+| T22 | #23 | Benchmark dashboard | free | Backlog | T19 |
+| T23 | #24 | Prompt-injection hardening | free | Backlog | T13 |
+| T24 | #25 | Persist evaluation runs | free | Backlog | T19 |
 | **Wave 5: Demo readiness** | | | | | |
-| T25 | #26 | Record real results and evaluation methodology doc | @dhruvt293 | Backlog | T19 |
-| T26 | #27 | Loading/error states and metadata display | @iamsarik | Backlog | T20, T21 |
-| T27 | #28 | Setup docs and one-command start | @cyborgwastaken | Backlog | T24 |
-| T28 | #29 | Demo script, rehearsal, fallback recording | @dhruvt293 | Backlog | T25, T26 |
+| T25 | #26 | Record real results and evaluation methodology doc | free | Backlog | T19 |
+| T26 | #27 | Loading/error states and metadata display | free | Backlog | T20, T21 |
+| T27 | #28 | Setup docs and one-command start | free | Backlog | T24 |
+| T28 | #29 | Demo script, rehearsal, fallback recording | free | Backlog | T25, T26 |
 | **Post-hackathon** | | | | | |
-| T29 | #30 | Counterfactual verification | @unassigned | Backlog | - |
-| T30 | #31 | Human review workflow with auth and audit log | @unassigned | Backlog | - |
-| T31 | #32 | Continuous monitoring and change-impact reports | @unassigned | Backlog | - |
+| T29 | #30 | Counterfactual verification | free | Backlog | - |
+| T30 | #31 | Human review workflow with auth and audit log | free | Backlog | - |
+| T31 | #32 | Continuous monitoring and change-impact reports | free | Backlog | - |
 <!-- END GENERATED -->
 
 ## Decisions and notes
