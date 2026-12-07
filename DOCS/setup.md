@@ -15,12 +15,15 @@ Follow this once to get TruthGuard running on your computer. It takes about 15 m
 
 ## 2. Get the code
 
+To contribute, fork the repo on GitHub first (**Fork** button on https://github.com/cyborgwastaken/truthguard), then clone your fork and connect it to the original:
+
 ```bash
-git clone https://github.com/cyborgwastaken/truthguard.git
+git clone https://github.com/<your-username>/truthguard.git
 cd truthguard
+git remote add upstream https://github.com/cyborgwastaken/truthguard.git
 ```
 
-You need to be a collaborator on the repo. If the clone is refused, accept your GitHub invitation first.
+Only want to run it? `git clone https://github.com/cyborgwastaken/truthguard.git` is enough.
 
 ## 3. Python environment
 
@@ -112,13 +115,13 @@ Start of a work session:
 
 ```bash
 cd truthguard
-git checkout main && git pull
+git checkout main && git pull upstream main     # without a fork: git pull
 source .venv/bin/activate
 docker compose -f OPS/docker-compose.yml up -d
 cd BACKEND && pip install -r requirements.txt && alembic upgrade head
 ```
 
-Running `pip install` and `alembic upgrade head` after each `git pull` picks up new dependencies and new database tables that teammates added.
+Running `pip install` and `alembic upgrade head` after each pull picks up new dependencies and new database tables that other contributors added.
 
 End of the day, if you want to free up resources: `docker compose -f OPS/docker-compose.yml stop`. Your data stays.
 
@@ -175,4 +178,4 @@ Never edit a migration that has already been merged; add a new one.
 | Database tests show `SKIPPED` | Database not running or tables missing. Follow the message in the skip reason. |
 | Windows: `Activate.ps1 cannot be loaded` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then retry. |
 
-Still stuck? Comment on your ticket's GitHub issue with the exact command you ran and the full error text.
+Still stuck? Comment on your ticket's GitHub issue (or open a new issue) with the exact command you ran and the full error text.

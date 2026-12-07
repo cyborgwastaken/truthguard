@@ -49,16 +49,15 @@ CLOSING = re.compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\b:?\s+#(\
 BRANCH = re.compile(r"^t(\d{2})-")
 TICKET_TITLE = re.compile(r"^(T\d{2}):")
 DEPENDS = re.compile(r"#(\d+) \(T\d{2}\)")
-PRIMARY = re.compile(r"\*\*Primary:\*\* @(\S+)")
 
 OPEN_STATES = {"Backlog", "Ready", "In progress"}  # work not yet in review
 NOT_DONE = {"Backlog", "Ready", "In progress", "In review"}
 
 
 class Ticket:
-    def __init__(self, number: int, tid: str, deps: List[int], primary: Optional[str], state: str,
-                 status: str, item_id: Optional[str] = None):
-        self.number, self.tid, self.deps, self.primary = number, tid, deps, primary
+    def __init__(self, number: int, tid: str, deps: List[int], state: str, status: str,
+                 item_id: Optional[str] = None):
+        self.number, self.tid, self.deps = number, tid, deps
         self.state, self.status, self.item_id = state, status, item_id
 
 
@@ -103,10 +102,10 @@ def unlock(board: Board) -> List[Ticket]:
         if all(d is not None and d.status == "Done" for d in deps):
             board.set_status(ticket, "Ready", "all dependencies are done: " + ", ".join(d.tid for d in deps))
             names = ", ".join("%s (#%d)" % (d.tid, d.number) for d in deps)
-            who = "@%s, " % ticket.primary if ticket.primary else ""
             board.comment(ticket, "**Ready to start.** Everything this ticket depends on is merged: %s.\n\n"
-                                  "%sbranch from an up-to-date `main` and name it `%s-<few-words>`." % (
-                                      names, who, ticket.tid.lower()))
+                                  "Anyone can take it: comment \"I'm working on this\" here first (see "
+                                  "`.github/CONTRIBUTING.md`), then branch from an up-to-date `main` and name the "
+                                  "branch `%s-<few-words>`." % (names, ticket.tid.lower()))
             moved.append(ticket)
     return moved
 
@@ -199,10 +198,8 @@ class GitHubBoard(Board):
             if not title or item is None:
                 continue
             body = issue["body"] or ""
-            primary = PRIMARY.search(body)
             tickets.append(Ticket(issue["number"], title.group(1), [int(n) for n in DEPENDS.findall(body)],
-                                  primary.group(1) if primary else None, issue["state"],
-                                  item.get("status") or "Backlog", item["id"]))
+                                  issue["state"], item.get("status") or "Backlog", item["id"]))
         super().__init__(tickets)
         self.project_id = gh("project", "view", PROJECT, "--owner", OWNER, "--format", "json", "--jq", ".id",
                              project=True).strip()

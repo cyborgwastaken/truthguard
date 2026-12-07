@@ -1,9 +1,6 @@
 # Role 4: Frontend
 
-Read the [team guide](README.md) first for the ticket loop (branch, commit, PR, board).
-
-**Primary developer:** @iamsarik  
-**Secondary developer(s):** @cyborgwastaken
+Read the [contributing guide](../../.github/CONTRIBUTING.md) first for the ticket loop (claim, branch, commit, PR, board).
 
 ## What this role is
 
@@ -21,7 +18,7 @@ You build everything a judge or user actually sees. TruthGuard's strength is tha
 | T22 Benchmark dashboard | #23 | 4 | T19 is Done |
 | T26 Loading/error states and metadata display | #27 | 5 | T20 and T21 are Done |
 
-The primary developer does the work and opens the PRs. The secondary developer(s) read the PRs, help when the primary is stuck, and take a ticket over if asked on the issue. Do not start someone else's ticket without saying so on the issue first.
+A role is an area of the code, not a person: anyone can take any ticket in it once the ticket is **Ready**. Before you start, check that nobody else is on it (no assignee, no "I'm working on this" comment, no linked PR) and comment on the issue to claim it.
 
 ## Tech and layout
 
@@ -153,7 +150,7 @@ The backend runs at `http://localhost:8000` during development. Put that URL in 
 
 **Goal:** make the website feel finished and reliable.
 
-**Where:** `FRONTEND/`. Announce on the issue which components you are touching, so you and your secondary developer do not edit the same files at the same time.
+**Where:** `FRONTEND/`. Announce on the issue which components you are touching, so you and anyone else working on the frontend do not edit the same files at the same time.
 
 **Steps:**
 1. Go through every page and every API call. For each, check the **loading** state (spinner or skeleton), the **error** state (a clear message and a retry button), and the **empty** state (e.g. no documents yet).

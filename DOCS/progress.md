@@ -9,14 +9,14 @@ python3 OPS/github/update_progress.py
 The notes section at the bottom is written by hand: decisions, reasons and open questions.
 
 <!-- BEGIN GENERATED (OPS/github/update_progress.py) -->
-## Status (generated 2026-10-22)
+## Status (generated 2026-12-07)
 
-**12 of 32 tickets done.** Done 12 · In review 0 · In progress 0 · Ready 2 · Backlog 18
+**13 of 32 tickets done.** Done 13 · In review 0 · In progress 0 · Ready 2 · Backlog 17
 
 ### Ready to start
 
-- #13 T12: Critic agent (@yashdiwan12)
-- #17 T16: Benchmark dataset v1 and metric functions (@dhruvt293)
+- #14 T13: Orchestrator (free)
+- #17 T16: Benchmark dataset v1 and metric functions (free)
 
 ### In flight
 
@@ -28,7 +28,7 @@ The notes section at the bottom is written by hand: decisions, reasons and open 
 
 ### All tickets
 
-| Ticket | Issue | Title | Owner | Status | Waiting on |
+| Ticket | Issue | Title | Assignee | Status | Waiting on |
 |---|---|---|---|---|---|
 | **Wave 0: Scaffold** | | | | | |
 | T00 | #1 | Repo scaffold, shared schemas, /health | @cyborgwastaken | Done | - |
@@ -46,35 +46,36 @@ The notes section at the bottom is written by hand: decisions, reasons and open 
 | T10 | #11 | Baseline RAG | @dhruvt293 | Done | - |
 | T11 | #12 | Chat UI and document list/upload | @iamsarik | Done | - |
 | **Wave 3: Verification** | | | | | |
-| T12 | #13 | Critic agent | @yashdiwan12 | Ready | - |
-| T13 | #14 | Orchestrator | @AshwaniArya2005 | Backlog | T12 |
-| T14 | #15 | POST /questions and GET /answers/{id} | @cyborgwastaken | Backlog | T13 |
-| T15 | #16 | Evidence graph assembler and endpoint | @yashdiwan12 | Backlog | T12, T14 |
-| T16 | #17 | Benchmark dataset v1 and metric functions | @dhruvt293 | Ready | - |
-| T17 | #18 | Answer view with citations and conflict comparison | @iamsarik | Backlog | T14 |
+| T12 | #13 | Critic agent | @yashdiwan12 | Done | - |
+| T13 | #14 | Orchestrator | free | Ready | - |
+| T14 | #15 | POST /questions and GET /answers/{id} | free | Backlog | T13 |
+| T15 | #16 | Evidence graph assembler and endpoint | free | Backlog | T14 |
+| T16 | #17 | Benchmark dataset v1 and metric functions | free | Ready | - |
+| T17 | #18 | Answer view with citations and conflict comparison | free | Backlog | T14 |
 | **Wave 4: Showcase** | | | | | |
-| T18 | #19 | Trust report builder and endpoint | @yashdiwan12 | Backlog | T15 |
-| T19 | #20 | Benchmark runner (3 configs) | @dhruvt293 | Backlog | T13, T16 |
-| T20 | #21 | Evidence graph UI | @iamsarik | Backlog | T15, T17 |
-| T21 | #22 | Trust report panel | @iamsarik | Backlog | T18 |
-| T22 | #23 | Benchmark dashboard | @iamsarik | Backlog | T19 |
-| T23 | #24 | Prompt-injection hardening | @AshwaniArya2005 | Backlog | T13 |
-| T24 | #25 | Persist evaluation runs | @cyborgwastaken | Backlog | T19 |
+| T18 | #19 | Trust report builder and endpoint | free | Backlog | T15 |
+| T19 | #20 | Benchmark runner (3 configs) | free | Backlog | T13, T16 |
+| T20 | #21 | Evidence graph UI | free | Backlog | T15, T17 |
+| T21 | #22 | Trust report panel | free | Backlog | T18 |
+| T22 | #23 | Benchmark dashboard | free | Backlog | T19 |
+| T23 | #24 | Prompt-injection hardening | free | Backlog | T13 |
+| T24 | #25 | Persist evaluation runs | free | Backlog | T19 |
 | **Wave 5: Demo readiness** | | | | | |
-| T25 | #26 | Record real results and evaluation methodology doc | @dhruvt293 | Backlog | T19 |
-| T26 | #27 | Loading/error states and metadata display | @iamsarik | Backlog | T20, T21 |
-| T27 | #28 | Setup docs and one-command start | @cyborgwastaken | Backlog | T24 |
-| T28 | #29 | Demo script, rehearsal, fallback recording | @dhruvt293 | Backlog | T25, T26 |
+| T25 | #26 | Record real results and evaluation methodology doc | free | Backlog | T19 |
+| T26 | #27 | Loading/error states and metadata display | free | Backlog | T20, T21 |
+| T27 | #28 | Setup docs and one-command start | free | Backlog | T24 |
+| T28 | #29 | Demo script, rehearsal, fallback recording | free | Backlog | T25, T26 |
 | **Post-hackathon** | | | | | |
-| T29 | #30 | Counterfactual verification | @unassigned | Backlog | - |
-| T30 | #31 | Human review workflow with auth and audit log | @unassigned | Backlog | - |
-| T31 | #32 | Continuous monitoring and change-impact reports | @unassigned | Backlog | - |
+| T29 | #30 | Counterfactual verification | free | Backlog | - |
+| T30 | #31 | Human review workflow with auth and audit log | free | Backlog | - |
+| T31 | #32 | Continuous monitoring and change-impact reports | free | Backlog | - |
 <!-- END GENERATED -->
 
 ## Decisions and notes
 
 Newest first. One entry per decision, with the reason. Add an entry whenever something is decided that a newcomer (or an AI agent) could not work out from the code.
 
+- **2026-12-07, TruthGuard is open source (MIT); tickets have no fixed owners.** Anyone can take any Ready ticket after claiming it on the issue; the maintainer assigns the claimer, and a claim with no visible progress for 7 days lapses (`.github/CONTRIBUTING.md`, section 4). Contributors work from forks. The per-person pages were removed and the role docs moved to `DOCS/roles/`; a role is now an area of the code, not a person. This replaces the 2026-10-19 "ownership by role" entry. Work continues from `main`, ticket by ticket; the `dev` branch (an end-to-end implementation from the 2026-10-23 deadline push) is frozen and not merged, see `DOCS/maintainer-guide.md`, section 2.
 - **2026-10-22, T11 uses a mock for `POST /questions` until T14.** The mock reply and the "Answers are mocked" note in `FRONTEND/src/features/chat/ChatPage.tsx` and the mock `askQuestion` in `FRONTEND/src/api/client.ts` must be removed in the T14 PR. T17 (answer view) needs T14 merged.
 - **2026-10-22, the baseline RAG (T10) is deliberately plain.** It uses search only (`expand_related=False`), so it does not get the supersession expansion TruthGuard adds. A failed model call is `verification_failed`, never `insufficient_evidence`, so the benchmark can count failures separately from correct abstentions. It shares the synthesizer's prompt with the full pipeline, so the comparison isolates what the critic and the resolver add; the evaluation methodology must say so.
 - **2026-10-22, resolver (T09) follows `DOCS/resolver-rules.md`, including closure under supersession.** Before a conflict is judged, every retrieved document linked to a listed source by an applicable supersession joins it, so the superseding document takes part even if the critic did not list it (D11: a conflict whose every side is superseded resolves for the superseding document). A contradiction citing an unretrieved source, or naming fewer than two sources, is `conflict_unresolved`. Checked against an independent reference implementation on 90,000 random cases.
@@ -87,5 +88,5 @@ Newest first. One entry per decision, with the reason. Add an entry whenever som
 - **2026-10-20, old pip breaks the install.** pip 21.x (the macOS Python 3.9 default) cannot install `../AGENT` in editable mode. `DOCS/setup.md` tells people to run `pip install --upgrade pip` first. A `setup.py` shim was tried and did not work, so it was removed.
 - **2026-10-20, Postgres runs on host port 5433.** Port 5432 is often taken by a local Postgres. Override with `TRUTHGUARD_DB_PORT`.
 - **2026-10-20, `answer_citations` table added in T03.** Not in the ticket, but `FinalAnswer.citations` needs storage for T14. `supersedes_document_id` is deliberately not a foreign key because the superseded document may arrive later or never.
-- **2026-10-19, ownership by role.** Five roles with a primary and secondary developer each (table in `DOCS/backlog.md` and `DOCS/team/README.md`). A secondary supports and reviews; only the primary opens PRs unless a ticket is handed over on its issue.
+- **2026-10-19, ownership by role.** Five roles with a primary and secondary developer each (since removed, see the 2026-12-07 entry). A secondary supports and reviews; only the primary opens PRs unless a ticket is handed over on its issue.
 - **2026-10-19, no co-author or AI attribution lines in commit messages.** Project lead rule, applies to everyone.

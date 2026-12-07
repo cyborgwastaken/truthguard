@@ -1,9 +1,6 @@
 # Role 5: Data, Evaluation and Demo
 
-Read the [team guide](README.md) first for the ticket loop (branch, commit, PR, board).
-
-**Primary developer:** @dhruvt293  
-**Secondary developer(s):** @iamsarik
+Read the [contributing guide](../../.github/CONTRIBUTING.md) first for the ticket loop (claim, branch, commit, PR, board).
 
 ## What this role is
 
@@ -20,7 +17,7 @@ You own the test data, the scoreboard and the final presentation. TruthGuard is 
 | T25 Record real results and methodology doc | #26 | 5 | T19 is Done |
 | T28 Demo script, rehearsal, fallback recording | #29 | 5 | T25 and T26 are Done |
 
-The primary developer does the work and opens the PRs. The secondary developer(s) read the PRs, help when the primary is stuck, and take a ticket over if asked on the issue. Do not start someone else's ticket without saying so on the issue first.
+A role is an area of the code, not a person: anyone can take any ticket in it once the ticket is **Ready**. Before you start, check that nobody else is on it (no assignee, no "I'm working on this" comment, no linked PR) and comment on the issue to claim it.
 
 ---
 

@@ -7,43 +7,29 @@ This is your playbook for running the repo: reviewing and merging pull requests 
 | Setting | Value | What it means |
 |---|---|---|
 | Branch `main` | protected | Changes must come through a pull request |
-| Required approvals | 1, **from a code owner** | `.github/CODEOWNERS` makes you the owner of everything, so only your approval counts. A teammate approving another teammate's PR does not unlock the merge |
+| Required approvals | 1, **from a code owner** | `.github/CODEOWNERS` makes you the owner of everything, so only your approval counts. Another contributor's approval does not unlock the merge |
 | Stale approvals | dismissed on new commits | If someone pushes after you approved, approve again |
 | Conversations | must be resolved | Open review comments block the merge |
 | Force pushes, branch deletion | blocked | History of `main` cannot be rewritten |
 | Merge method | **squash only** | Each PR becomes one commit on `main`, titled with the PR title (`T03: ...`) |
 | Merged branches | deleted automatically | No branch clutter |
-| Admin enforcement | **off** | You (an admin) can bypass the rules. Teammates cannot |
+| Admin enforcement | **off** | You (an admin) can bypass the rules. Nobody else can |
 
 Because admin enforcement is off, **GitHub will let you push straight to `main`**. Do not. Use a PR for your own work as well. The bypass exists for one reason: you cannot approve your own PR, so for your own tickets you merge with the admin override (section 4).
 
 To view the settings: GitHub -> repo -> Settings -> Branches, or `gh api repos/cyborgwastaken/truthguard/branches/main/protection`.
 
-## 2. Should we have a `dev` branch? Recommendation: no
+## 2. Branches: `main` only (and a frozen `dev`)
 
-Your idea: all ticket branches merge into `dev`; only you merge `dev` into `main`. It sounds safe, but for this team I would not do it.
+All work branches from `main` and merges back into `main` through a reviewed PR. There is no integration branch: every ticket would merge twice, conflicts would appear twice, and the second review adds nothing.
 
-**What `dev` would give us:** a place where unfinished work can pile up while `main` stays "clean".
+`dev` holds a separate end-to-end implementation made in a deadline push (2026-10-23, outside the ticket flow). It is **frozen**: not merged, not maintained, and nobody branches from it. The project continues from `main`, ticket by ticket. `dev` can still be read as a reference for how a ticket could be solved.
 
-**What it costs:**
-- Every ticket merges twice (branch -> dev, dev -> main), and conflicts can appear twice.
-- You review each PR into `dev` anyway, so the `dev` -> `main` PR adds no new information. It is a large batch of already-reviewed changes that is hard to review again.
-- The danger moves to the end: the big merge to `main` happens near the demo, when there is no time to fix surprises.
-- `dev` drifts from `main` and people branch from the wrong one. With five people new to Git, this is the most likely source of confusion.
-- Wave 3 and 4 tickets depend on earlier ones being merged. Delaying merges into `main` delays everyone.
-
-**What we do instead (already set up):**
-1. `main` is protected and every change is reviewed by you. That is the same gate `dev` would provide, with one hop instead of two.
-2. Each PR must pass its tests locally before you merge (section 3). When we add CI (see below), it will be a required check.
-3. When we have a version that works end to end, tag it: `git tag demo-1 && git push origin demo-1`. Tags are your "known good" markers, and the demo can run from one.
-
-**When a `dev` branch becomes worth it:** if people outside the team start using `main` (a live deployment, other teams depending on it), or if you want an unreviewed integration area. Neither applies now. If you still want it, say so and I will set it up: create `dev`, protect it the same way, make it the default branch, and update the team docs (about 30 minutes).
-
-**Recommended next step:** add a GitHub Actions workflow that runs both test suites on every PR and mark it as a required check. Then "tests pass" is enforced by GitHub, not by trust. Ask for it when you want it.
+Tag known-good versions instead (section 7). **Recommended next step:** a GitHub Actions workflow that runs both test suites on every PR, as a required check, so "tests pass" is enforced rather than trusted. With outside contributors this matters more than before.
 
 ## 3. Reviewing a pull request, step by step
 
-You get an email or notification when a PR is opened. Teammates are told to add you as reviewer.
+You get an email or notification when a PR is opened; CODEOWNERS requests your review automatically. PRs from forks work the same way.
 
 **Step 1: Understand what it should do.** Open the linked issue (the PR says `Closes #N`). Read "Done when". That is your acceptance checklist.
 
@@ -106,7 +92,7 @@ When the checklist passes:
 
 ### Your own PRs
 
-You cannot approve your own PR. Open the PR as usual, run the checks on it, and when satisfied use the admin override: on the PR page click **Merge without waiting for requirements to be met (administrators only)**, or `gh pr merge 33 --squash --admin`. If you would rather have a second pair of eyes on important changes, ask a teammate to read it and comment first. Their approval will not satisfy the rule but their comments are useful.
+You cannot approve your own PR. Open the PR as usual, run the checks on it, and when satisfied use the admin override: on the PR page click **Merge without waiting for requirements to be met (administrators only)**, or `gh pr merge 33 --squash --admin`. If you would rather have a second pair of eyes on important changes, ask a contributor to read it and comment first. Their approval will not satisfy the rule but their comments are useful.
 
 ## 5. When things go wrong
 
@@ -118,19 +104,22 @@ You cannot approve your own PR. Open the PR as usual, run the checks on it, and 
 | Author pushed after your approval | The approval was dismissed on purpose. Review the new commits and approve again |
 | Wrong things merged | Use GitHub's **Revert** button on the merged PR. It opens a new PR that undoes it; review and merge that. Do not force-push `main` |
 | A secret (API key) was committed | Assume it is leaked. **Rotate the key first**, then remove it from the code with a new PR. Rewriting history is a second step and not a substitute for rotating |
-| Someone is stuck for a long time | Look at their issue/PR, ask what they tried, and consider pairing with their secondary developer |
+| Someone is stuck for a long time | Look at their issue/PR, ask what they tried, and offer help or ask on the issue whether anyone else knows that area |
 | Two people need to change the same file | Ask them to coordinate on the issue; the one finishing first merges, the other merges `main` into their branch |
-| A ticket's interface needs to change after others started | Discuss on the issue, update the issue text and the role doc in `DOCS/team/`, and tell everyone affected |
+| A ticket's interface needs to change after others started | Discuss on the issue, update the issue text and the role doc in `DOCS/roles/`, and tell everyone affected |
 
 ## 6. Keeping the board accurate
 
-The board is the team's shared memory. Each week, or at each wave change:
+The board is the project's shared memory. Each week, or at each wave change:
 
 - Every ticket being worked on is **In progress**, every open PR is **In review**, every merged ticket is **Done**. The automation does this; an hourly repair pass fixes anything it missed. Dragging a card by hand is for exceptions only: the repair pass moves a card to In review only if an open PR closes it, and back to In progress if no open PR does.
 - When all tickets of a wave are Done, move the next wave's tickets that are unblocked to **Ready**.
 - Bring up tickets that have sat in **In progress** for more than two days without a commit or comment.
-- Assign people once they accept their invites: `python3 OPS/github/create_backlog.py --assign`.
-- If ownership changes, edit the `ROLES` table in `OPS/github/create_backlog.py`, run `--reassign`, and update `DOCS/team/` and `DOCS/instructions.md`.
+- Tickets have no fixed owners (see `.github/CONTRIBUTING.md`, section 4). When someone comments "I'm working on this" on a free ticket, assign the issue to them (`gh issue edit 14 --add-assignee <login>`; GitHub allows assigning anyone who has commented on the issue). The assignee is only a "taken" marker.
+- If two people claim the same ticket, the first claim wins; suggest another Ready ticket to the second.
+- A claim lapses after **7 days** with no commit, draft PR or comment. Ask on the issue first; if there is no answer within two days, remove the assignee (`gh issue edit 14 --remove-assignee <login>`) and comment that the ticket is free again.
+- Label small, well-described tickets `good first issue` so newcomers can find them.
+- If the ticket text changes, edit the `T` table in `OPS/github/create_backlog.py` and run `python3 OPS/github/create_backlog.py --reassign` (rewrites the bodies and role labels of open tickets; closed tickets and assignees are left alone).
 
 ## 7. Milestones and releases
 
@@ -143,17 +132,19 @@ The board is the team's shared memory. Each week, or at each wave change:
 
 | Event | Board effect |
 |---|---|
-| A branch named `tNN-...` is created (first push) | ticket NN -> **In progress** |
+| A branch named `tNN-...` is created in this repo (first push; people with write access only) | ticket NN -> **In progress** |
 | PR opened, reopened or marked ready, description has `Closes #N` | ticket N -> **In review** |
 | PR opened as a draft | ticket N stays/goes **In progress** until it is marked ready |
 | PR closed without merging | ticket N -> **In progress** |
-| PR merged | ticket N -> **Done**; each Backlog ticket whose dependencies are all Done -> **Ready**, with a comment tagging its owner |
+| PR merged | ticket N -> **Done**; each Backlog ticket whose dependencies are all Done -> **Ready**, with a comment saying anyone can take it |
 | Every hour, or **Run workflow** by hand | repair pass: closed issue -> Done, card state matches open PRs, unblocked -> Ready |
 
 Details worth knowing:
 - Only `Closes`, `Fixes` and `Resolves` link a PR to a ticket. **`Refs #N` deliberately moves nothing**, so a follow-up PR for a finished ticket leaves it Done.
 - Cards never move backwards by accident: a Done ticket stays Done, and a ticket in review is not dragged back by a new branch.
 - Tickets without dependencies (the post-hackathon T29 to T31) are never started automatically.
+- **Forks:** a branch pushed to a fork does not reach this repo, so for most contributors the card moves to In progress when they open a **draft PR** (CONTRIBUTING asks them to). PR events from forks do reach the workflow.
+- **Security with forks:** the workflow uses `pull_request_target`, which runs with the repo's secrets even for PRs from forks. It is safe because it checks out `main` and only reads the PR description; it never runs code from the PR. Keep it that way: never add a step that checks out or executes the PR's branch in this workflow.
 - `DOCS/progress.md` is **not** regenerated automatically (a bot would have to push to the protected `main`). Run `python3 OPS/github/update_progress.py` after merges as before.
 
 ### One-time setup (needs you)
@@ -169,7 +160,7 @@ A user-owned GitHub Project can only be edited with a personal access token, not
 4. Open the board -> **...** (top right) -> **Workflows**. Open **Pull request linked to issue**: either turn it **off** or set its status to **In review**, so it does not fight the automation. Leave **Item closed**, **Pull request merged** and **Item added to project** on.
 5. Merge the PR that added the workflow, then run **Actions -> Board automation -> Run workflow** once. A green run means it works.
 
-Who can see the token: any collaborator with write access can in principle read repository secrets by writing a workflow. That is why the token has the `project` scope only: the worst case is someone editing the board. Rotate it if you ever remove a collaborator, and replace it before it expires (an expired token makes the runs fail with "PROJECT_TOKEN").
+Who can see the token: any collaborator with write access (not fork contributors) can in principle read repository secrets by writing a workflow. That is why the token has the `project` scope only: the worst case is someone editing the board. Rotate it if you ever remove a collaborator, and replace it before it expires (an expired token makes the runs fail with "PROJECT_TOKEN").
 
 ### When it misbehaves
 

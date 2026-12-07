@@ -69,15 +69,14 @@ def main() -> None:
         if not re.fullmatch(r"T\d\d", tid):
             continue
         body = i["body"] or ""
-        primary = re.search(r"\*\*Primary:\*\* @(\S+)", body)
-        # An actual assignee (for example someone covering for the primary) wins over the role's primary.
-        who = i["assignees"][0]["login"] if i["assignees"] else (primary.group(1) if primary else "unassigned")
+        # Tickets have no fixed owners; the assignee is whoever claimed (or, for Done tickets, delivered) it.
+        who = "@" + i["assignees"][0]["login"] if i["assignees"] else "free"
         deps = [int(n) for n in re.findall(r"#(\d+) \(T\d\d\)", body)]
         tickets[i["number"]] = {
             "id": tid,
             "number": i["number"],
             "title": i["title"].split(":", 1)[1].strip(),
-            "owner": who,
+            "assignee": who,
             "status": status_by_number.get(i["number"], "Backlog"),
             "wave": (i["milestone"] or {}).get("title", "No wave"),
             "deps": deps,
@@ -98,13 +97,13 @@ def main() -> None:
     ready = [t for t in ordered if t["status"] == "Ready"]
     out.append("### Ready to start")
     out.append("")
-    out += ["- #%d %s: %s (@%s)" % (t["number"], t["id"], t["title"], t["owner"]) for t in ready] or ["- nothing is ready"]
+    out += ["- #%d %s: %s (%s)" % (t["number"], t["id"], t["title"], t["assignee"]) for t in ready] or ["- nothing is ready"]
     out.append("")
 
     active = [t for t in ordered if t["status"] in ("In progress", "In review")]
     out.append("### In flight")
     out.append("")
-    out += ["- #%d %s: %s (@%s), %s" % (t["number"], t["id"], t["title"], t["owner"], t["status"].lower()) for t in active] or ["- nothing in flight"]
+    out += ["- #%d %s: %s (%s), %s" % (t["number"], t["id"], t["title"], t["assignee"], t["status"].lower()) for t in active] or ["- nothing in flight"]
     out.append("")
 
     out.append("### Open pull requests")
@@ -121,12 +120,12 @@ def main() -> None:
     if unblocked_but_backlog:
         out.append("### Unblocked but still in Backlog (move to Ready)")
         out.append("")
-        out += ["- #%d %s: %s (@%s)" % (t["number"], t["id"], t["title"], t["owner"]) for t in unblocked_but_backlog]
+        out += ["- #%d %s: %s (%s)" % (t["number"], t["id"], t["title"], t["assignee"]) for t in unblocked_but_backlog]
         out.append("")
 
     out.append("### All tickets")
     out.append("")
-    out.append("| Ticket | Issue | Title | Owner | Status | Waiting on |")
+    out.append("| Ticket | Issue | Title | Assignee | Status | Waiting on |")
     out.append("|---|---|---|---|---|---|")
     last_wave = None
     for t in ordered:
@@ -134,7 +133,7 @@ def main() -> None:
             out.append("| **%s** | | | | | |" % t["wave"])
             last_wave = t["wave"]
         waits = ", ".join(waiting_on(t)) if t["status"] not in ("Done",) else ""
-        out.append("| %s | #%d | %s | @%s | %s | %s |" % (t["id"], t["number"], t["title"], t["owner"], t["status"], waits or "-"))
+        out.append("| %s | #%d | %s | %s | %s | %s |" % (t["id"], t["number"], t["title"], t["assignee"], t["status"], waits or "-"))
     generated = "\n".join(out)
 
     text = OUT.read_text() if OUT.exists() else TEMPLATE.format(begin=BEGIN, end=END)
