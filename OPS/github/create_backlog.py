@@ -4,8 +4,10 @@
 Usage:
   python OPS/github/create_backlog.py --dry-run    # print the plan only
   python OPS/github/create_backlog.py              # create labels, milestones, issues, board items
-  python OPS/github/create_backlog.py --assign     # assign issues to primary devs (after invites are accepted)
-  python OPS/github/create_backlog.py --reassign   # re-sync body, labels, assignees after role changes
+  python OPS/github/create_backlog.py --reassign   # re-sync issue bodies and role labels from the T table
+
+Tickets have no fixed owners: anyone may take a Ready ticket, so this script never assigns anyone.
+The maintainer assigns whoever claims a ticket on its issue (see DOCS/maintainer-guide.md).
 
 Requires `gh` authenticated with repo and project scopes. Issues are created in ID order so
 dependency references (#N) resolve to real issue numbers.
@@ -24,15 +26,13 @@ PROJECT = 3
 STATUS_FIELD = "PVTSSF_lAHOCDU-7c4BnxxizhmUzuQ"
 STATUS = {"Backlog": "f75ad846", "Ready": "61e4505c", "Done": "98236657"}
 
-ME, SARIK, YASH, ASHWANI, DHRUV = "cyborgwastaken", "iamsarik", "yashdiwan12", "AshwaniArya2005", "dhruvt293"
-
-# role number -> (label, role name, primary dev, secondary devs)
+# role number -> (label, role name, role doc). A role is an area of the code, not a person.
 ROLES = {
-    1: ("role:1-backend-database", "Backend and Database", ME, [YASH]),
-    2: ("role:2-retrieval-ai", "Retrieval and AI Pipeline", ASHWANI, [ME, YASH]),
-    3: ("role:3-verification", "Verification", YASH, [ASHWANI]),
-    4: ("role:4-frontend", "Frontend", SARIK, [ME]),
-    5: ("role:5-data-eval-demo", "Data, Evaluation and Demo", DHRUV, [SARIK]),
+    1: ("role:1-backend-database", "Backend and Database", "DOCS/roles/role-1-backend-database.md"),
+    2: ("role:2-retrieval-ai", "Retrieval and AI Pipeline", "DOCS/roles/role-2-retrieval-ai.md"),
+    3: ("role:3-verification", "Verification", "DOCS/roles/role-3-verification.md"),
+    4: ("role:4-frontend", "Frontend", "DOCS/roles/role-4-frontend.md"),
+    5: ("role:5-data-eval-demo", "Data, Evaluation and Demo", "DOCS/roles/role-5-data-eval-demo.md"),
 }
 OLD_LABELS = ["role:backend-agents", "role:verification", "role:frontend", "role:corpus-benchmark", "role:dashboard-docs-demo"]
 WAVES = {
@@ -95,30 +95,23 @@ def initial_status(wave, deps):
     return "Ready" if wave == 1 else "Backlog"
 
 
-def people(role):
-    if role is None:
-        return None, []
-    return ROLES[role][2], ROLES[role][3]
-
-
 def body(t, nums):
     tid, wave, role, title, deps, done = t
-    primary, secondary = people(role)
     if role:
-        who = "**Role:** %d, %s  \n**Primary:** @%s  \n**Secondary:** %s" % (
-            role, ROLES[role][1], primary, ", ".join("@" + x for x in secondary))
+        area = "**Role:** %d, %s (step-by-step: `%s`)" % (role, ROLES[role][1], ROLES[role][2])
     else:
-        who = "**Role:** unassigned"
-    lines = ["**Ticket:** %s  \n**Wave:** %s  \n%s" % (tid, WAVES[wave], who)]
+        area = "**Role:** none yet (discuss the approach on this issue before writing code)"
+    lines = ["**Ticket:** %s  \n**Wave:** %s  \n%s" % (tid, WAVES[wave], area)]
     lines.append("\n**Depends on:** " + (", ".join("#%d (%s)" % (nums[d], d) for d in deps) if deps else "none"))
     lines.append("\n**Done when:** " + done)
-    lines.append("\n_Review: cyborgwastaken reviews every ticket before it moves to Done._")
+    lines.append("\n_Anyone can take this ticket once it is Ready: comment \"I'm working on this\" here first. "
+                 "How: `.github/CONTRIBUTING.md`. The maintainer (@cyborgwastaken) reviews every PR._")
     return "\n".join(lines)
 
 
 def reassign_mode():
-    """Rewrite body, role label and assignee of existing issues from the T table."""
-    issues = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "200", "--json", "number,title,labels,assignees"))
+    """Rewrite body and role label of existing issues from the T table. Assignees are left alone."""
+    issues = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "200", "--json", "number,title,labels"))
     nums = {i["title"].split(":")[0]: i["number"] for i in issues}
     by_num = {i["number"]: i for i in issues}
     for label, *_ in ROLES.values():
@@ -133,44 +126,22 @@ def reassign_mode():
                 cmd += ["--remove-label", l["name"]]
         if role:
             cmd += ["--add-label", ROLES[role][0]]
-        for a in cur["assignees"]:
-            cmd += ["--remove-assignee", a["login"]]
         gh(*cmd)
-        if role:
-            r = subprocess.run(["gh", "issue", "edit", str(n), "-R", REPO, "--add-assignee", ROLES[role][2]],
-                               capture_output=True, text=True)
-            note = "" if r.returncode == 0 else "  (assignee not set: %s)" % r.stderr.strip().splitlines()[-1]
-        else:
-            note = ""
-        print("%s -> role %s%s" % (tid, role, note))
+        print("%s -> role %s" % (tid, role))
     for old in OLD_LABELS:
         subprocess.run(["gh", "label", "delete", old, "-R", REPO, "--yes"], capture_output=True)
-
-
-def assign_mode():
-    issues = json.loads(gh("issue", "list", "-R", REPO, "--state", "all", "--limit", "200", "--json", "number,title"))
-    by_prefix = {i["title"].split(":")[0]: i["number"] for i in issues}
-    for tid, _, role, *_ in T:
-        if role and tid in by_prefix:
-            r = subprocess.run(["gh", "issue", "edit", str(by_prefix[tid]), "-R", REPO, "--add-assignee", ROLES[role][2]],
-                               capture_output=True, text=True)
-            print(tid, "->", ROLES[role][2], "ok" if r.returncode == 0 else "FAILED: " + r.stderr.strip().splitlines()[-1])
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--assign", action="store_true")
-    ap.add_argument("--reassign", action="store_true", help="re-sync body, labels and assignees of existing issues")
+    ap.add_argument("--reassign", action="store_true", help="re-sync body and role label of existing issues")
     a = ap.parse_args()
-    if a.assign:
-        return assign_mode()
     if a.reassign:
         return reassign_mode()
     if a.dry_run:
         for tid, wave, role, title, deps, _ in T:
-            owner = ROLES[role][2] if role else None
-            print("%s  W%d  %-16s %s  deps=%s  -> %s" % (tid, wave, owner or "-", title, ",".join(deps) or "-", initial_status(wave, deps)))
+            print("%s  W%d  role %s  %s  deps=%s  -> %s" % (tid, wave, role or "-", title, ",".join(deps) or "-", initial_status(wave, deps)))
         return
 
     for label in [r[0] for r in ROLES.values()] + ["post-hackathon"]:

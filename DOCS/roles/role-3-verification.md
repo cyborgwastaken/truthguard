@@ -1,9 +1,6 @@
 # Role 3: Verification
 
-Read the [team guide](README.md) first for the ticket loop (branch, commit, PR, board).
-
-**Primary developer:** @yashdiwan12  
-**Secondary developer(s):** @AshwaniArya2005
+Read the [contributing guide](../../.github/CONTRIBUTING.md) first for the ticket loop (claim, branch, commit, PR, board).
 
 ## What this role is
 
@@ -19,7 +16,7 @@ You own the "verification" part, which is the heart of TruthGuard. The synthesiz
 | T15 Evidence graph assembler and endpoint | #16 | 3 | T12 and T14 are Done |
 | T18 Trust report builder and endpoint | #19 | 4 | T15 is Done |
 
-The primary developer does the work and opens the PRs. The secondary developer(s) read the PRs, help when the primary is stuck, and take a ticket over if asked on the issue. Do not start someone else's ticket without saying so on the issue first.
+A role is an area of the code, not a person: anyone can take any ticket in it once the ticket is **Ready**. Before you start, check that nobody else is on it (no assignee, no "I'm working on this" comment, no linked PR) and comment on the issue to claim it.
 
 ---
 

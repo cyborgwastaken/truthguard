@@ -1,9 +1,6 @@
 # Role 2: Retrieval and AI Pipeline
 
-Read the [team guide](README.md) first for the ticket loop (branch, commit, PR, board).
-
-**Primary developer:** @AshwaniArya2005  
-**Secondary developer(s):** @cyborgwastaken, @yashdiwan12
+Read the [contributing guide](../../.github/CONTRIBUTING.md) first for the ticket loop (claim, branch, commit, PR, board).
 
 ## What this role is
 
@@ -19,7 +16,7 @@ You own the part that finds passages and drafts answers with a language model, a
 | T13 Orchestrator | #14 | 3 | T08, T09 and T12 are Done |
 | T23 Prompt-injection hardening | #24 | 4 | T13 is Done |
 
-The primary developer does the work and opens the PRs. The secondary developer(s) read the PRs, help when the primary is stuck, and take a ticket over if asked on the issue. Do not start someone else's ticket without saying so on the issue first.
+A role is an area of the code, not a person: anyone can take any ticket in it once the ticket is **Ready**. Before you start, check that nobody else is on it (no assignee, no "I'm working on this" comment, no linked PR) and comment on the issue to claim it.
 
 ---
 

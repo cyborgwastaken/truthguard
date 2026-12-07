@@ -13,7 +13,7 @@ def make_board(spec):
     for number, values in spec.items():
         tid, deps, status = values[:3]
         state = values[3] if len(values) > 3 else "OPEN"
-        tickets.append(bs.Ticket(number, tid, deps, "dev%d" % number, state, status))
+        tickets.append(bs.Ticket(number, tid, deps, state, status))
     return bs.Board(tickets)
 
 
@@ -134,7 +134,7 @@ def test_unlock_needs_all_dependencies_done():
     assert statuses(board)["T11"] == "Backlog"
 
 
-def test_unlock_posts_a_comment_mentioning_the_owner():
+def test_unlock_posts_a_comment_inviting_anyone():
     comments = []
 
     class Recording(bs.Board):
@@ -144,7 +144,9 @@ def test_unlock_posts_a_comment_mentioning_the_owner():
     board = Recording(list(chain().tickets.values()))
     bs.on_pull_request(board, "closed", pr(merged=True))
     assert [c[0] for c in comments] == ["T11"]
-    assert "@dev12" in comments[0][1] and "T06 (#7)" in comments[0][1] and "t11-" in comments[0][1]
+    text = comments[0][1]
+    assert "Anyone can take it" in text and "T06 (#7)" in text and "t11-" in text
+    assert "@" not in text
 
 
 def test_dependency_on_unknown_ticket_blocks():
