@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Move a ticket's card on the "Virtusa TruthGuard" board.
+# Move a ticket's card on the "TruthGuard" board.
 # Usage: OPS/github/move_card.sh <issue-number> <backlog|ready|in-progress|in-review|done>
 # Example: OPS/github/move_card.sh 4 done
 set -euo pipefail

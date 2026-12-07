@@ -1,6 +1,6 @@
 name: Board automation
 
-# Keeps the "Virtusa TruthGuard" board in step with branches and pull requests.
+# Keeps the "TruthGuard" board in step with branches and pull requests.
 # Rules and setup: DOCS/maintainer-guide.md ("Board automation"). Logic: OPS/github/board_sync.py.
 
 on:

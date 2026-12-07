@@ -37,7 +37,7 @@ Do not put new files at the top level of the repo. If you are not sure where som
 
 All planned work is a GitHub issue titled `T<nn>: ...` (a "ticket"). The full list, with waves and dependencies, is in [DOCS/backlog.md](../DOCS/backlog.md). Every ticket belongs to a **role**, which is an area of the code (backend, retrieval, verification, frontend, data and evaluation), **not a person**. Each role has a doc in [DOCS/roles/](../DOCS/roles/) with step-by-step instructions for each of its tickets.
 
-The project board (GitHub -> `cyborgwastaken` -> Projects -> **Virtusa TruthGuard**) shows where every ticket is. A card moves left to right, and **nobody needs to drag cards**: automation moves them.
+The project board (GitHub -> `cyborgwastaken` -> Projects -> **TruthGuard**) shows where every ticket is. A card moves left to right, and **nobody needs to drag cards**: automation moves them.
 
 | Column | Meaning | What moves it |
 |---|---|---|

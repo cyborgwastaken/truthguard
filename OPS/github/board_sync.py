@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep the "Virtusa TruthGuard" board in step with what happens on GitHub.
+"""Keep the "TruthGuard" board in step with what happens on GitHub.
 
 Run by .github/workflows/board-automation.yml; it reads the GitHub event from the environment.
 
